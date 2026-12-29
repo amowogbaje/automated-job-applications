@@ -16,7 +16,7 @@
                 <tr class="border-t border-slate-100 align-top {{ $problems[$i] ? 'bg-amber-50' : '' }}">
                     <td class="p-2"><input type="checkbox" name="keep[{{ $i }}]" value="1" @checked(! in_array('No company name', $problems[$i], true))></td>
                     @foreach ($fields as $f)
-                        <td class="p-1"><input name="rows[{{ $i }}][{{ $f }}]" value="{{ $r[$f] }}" class="input min-w-[9rem] py-1 text-xs"></td>
+                        <td class="p-1">@if ($f === 'message')<textarea name="rows[{{ $i }}][{{ $f }}]" rows="2" class="input min-w-[16rem] py-1 text-xs">{{ $r[$f] }}</textarea>@else<input name="rows[{{ $i }}][{{ $f }}]" value="{{ $r[$f] }}" class="input min-w-[9rem] py-1 text-xs">@endif</td>
                     @endforeach
                 </tr>
                 @if ($problems[$i])<tr class="bg-amber-50"><td></td><td colspan="{{ count($fields) }}" class="px-2 pb-2 text-xs text-amber-700">Row {{ $i + 1 }}: {{ implode('; ', $problems[$i]) }}</td></tr>@endif
@@ -26,7 +26,7 @@
     </div>
     <div class="card space-y-3 p-5">
         <div><label class="label">Upload name (to find this group later)</label><input name="batch" value="{{ $batch }}" class="input"></div>
-        <label class="flex items-start gap-2 text-sm"><input type="checkbox" name="start_sequence" value="1" checked class="mt-1"><span>Start follow-up for these leads: emails for leads that have an email, phone/WhatsApp reminders for the rest.</span></label>
+        <label class="flex items-start gap-2 text-sm"><input type="checkbox" name="start_sequence" value="1" class="mt-1"><span>Start follow-up for these leads: emails for leads that have an email, phone/WhatsApp reminders for the rest.</span></label>
         <label class="flex items-start gap-2 text-sm"><input type="checkbox" name="auto_send" value="1" checked class="mt-1"><span>Let the emails go out automatically (only if you switched automatic sending on in Leads → Follow-up settings; otherwise you are notified).</span></label>
         <button class="btn-primary">Save leads</button>
     </div>

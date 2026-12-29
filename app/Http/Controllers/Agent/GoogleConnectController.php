@@ -23,7 +23,7 @@ class GoogleConnectController extends Controller
 
     public function callback(Request $request, GoogleMail $google): RedirectResponse
     {
-        $back = $request->session()->pull('google_oauth_back', route('agent.leads.index'));
+        $back = $request->session()->pull('google_oauth_back', route('agent.leads.settings.show'));
         $state = $request->session()->pull('google_oauth_state');
         if ($request->filled('error')) {
             return redirect($back)->withErrors(['google' => 'Google sign-in was cancelled ('.$request->input('error').').']);

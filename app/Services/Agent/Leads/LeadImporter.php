@@ -59,6 +59,11 @@ class LeadImporter
 
             $company = $this->company($name, trim($r['website'] ?? ''), $r);
             $hadOpportunity = $company->opportunities()->exists();
+            $linkedin = trim($r['linkedin'] ?? '');
+            $message = trim($r['message'] ?? '') ?: null;
+            if (str_starts_with($linkedin, 'https://')) {
+                $this->contact($company, 'professional_profile', $linkedin, $r, $batch);
+            }
             $contacts = [];
             if ($email) {
                 $contacts['email'] = $this->contact($company, 'email', $email, $r, $batch);
@@ -69,6 +74,9 @@ class LeadImporter
 
             if ($hadOpportunity) {
                 $res['existing']++;
+                if ($message) {
+                    $company->opportunities()->whereNull('message')->update(['message' => $message]);
+                }
                 $res['messages'][] = "Row {$n}: {$name} is already in your pipeline; contact details were added to it, no new lead created.";
                 continue;
             }
@@ -79,6 +87,7 @@ class LeadImporter
                 'type' => 'lead',
                 'source' => 'uploaded',
                 'lead_batch' => $batch,
+                'message' => $message,
                 'source_hash' => sha1('lead|'.$company->id),
                 'summary' => trim(($r['notes'] ?? '').(trim($r['source'] ?? '') !== '' ? "\nSource: ".trim($r['source']) : '')) ?: null,
                 'status' => 'qualified',
@@ -94,6 +103,7 @@ class LeadImporter
             $res['created']++;
 
             if (! $email && ! $phone) {
+                // LinkedIn-only prospects are tracked by hand on the board
                 $res['no_contact']++;
                 continue;
             }

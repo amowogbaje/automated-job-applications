@@ -5,7 +5,7 @@ namespace App\Services\Agent\Leads;
 /** The lead upload format, a template for it, and a forgiving CSV reader. */
 class LeadCsv
 {
-    public const FIELDS = ['company', 'contact_name', 'email', 'phone', 'website', 'service', 'city', 'country', 'industry', 'notes', 'source'];
+    public const FIELDS = ['company', 'contact_name', 'email', 'phone', 'website', 'service', 'city', 'country', 'industry', 'notes', 'source', 'linkedin', 'message'];
 
     private const ALIASES = [
         'company' => ['company', 'company name', 'business', 'business name', 'organisation', 'organization', 'name of business', 'firm'],
@@ -18,6 +18,8 @@ class LeadCsv
         'country' => ['country'],
         'industry' => ['industry', 'sector', 'type', 'category'],
         'notes' => ['notes', 'note', 'comment', 'comments', 'description', 'details'],
+        'linkedin' => ['linkedin', 'linkedin url', 'profile'],
+        'message' => ['message', 'outreach message'],
         'source' => ['source', 'found at', 'where found', 'origin'],
     ];
 

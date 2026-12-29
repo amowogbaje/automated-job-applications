@@ -1,7 +1,7 @@
 @extends('agent.layout')
 @section('agent_title', 'Upload leads')
 @section('agent')
-<div class="mb-6"><a href="{{ route('agent.leads.index') }}" class="text-sm text-slate-500 hover:underline">← Leads</a>
+<div class="mb-6"><a href="{{ route('agent.prospects.index') }}" class="text-sm text-slate-500 hover:underline">← Prospects</a>
     <h1 class="text-2xl font-semibold">Upload leads</h1>
     <p class="text-sm text-slate-500">These are leads you found yourself, so search is skipped. You review everything before it is saved.</p></div>
 

@@ -20,17 +20,14 @@ use Illuminate\Http\Response;
 
 class LeadController extends Controller
 {
-    public function index(Request $request)
+    public function index(): RedirectResponse
     {
-        $leads = Opportunity::query()->where('source', 'uploaded')->with(['company.contacts', 'sequence'])
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->input('status')))
-            ->when($request->filled('batch'), fn ($q) => $q->where('lead_batch', $request->input('batch')))
-            ->when($request->filled('q'), fn ($q) => $q->whereHas('company', fn ($c) => $c->where('name', 'like', '%'.$request->input('q').'%')))
-            ->latest()->paginate(25)->withQueryString();
+        return redirect()->route('agent.prospects.index');
+    }
 
-        return view('agent.leads.index', [
-            'leads' => $leads,
-            'batches' => Opportunity::where('source', 'uploaded')->whereNotNull('lead_batch')->distinct()->orderByDesc('lead_batch')->pluck('lead_batch'),
+    public function showSettings(Request $request)
+    {
+        return view('agent.leads.settings', [
             'autoOn' => LeadSequenceRunner::autoOn(),
             'dailyCap' => (int) Setting::get('leads.daily_cap', config('leads.daily_cap')),
             'emailOwner' => (bool) Setting::get('leads.email_owner', true),
@@ -40,7 +37,6 @@ class LeadController extends Controller
             'google' => $request->user()->googleAccount,
             'googleConfigured' => \App\Services\Agent\Mail\GoogleMail::configured(),
             'templates' => Templates::all(),
-            'counts' => Opportunity::where('source', 'uploaded')->selectRaw('status, count(*) c')->groupBy('status')->pluck('c', 'status'),
         ]);
     }
 
@@ -149,6 +145,8 @@ class LeadController extends Controller
             'rows.*.industry' => ['nullable', 'string', 'max:255'],
             'rows.*.notes' => ['nullable', 'string', 'max:3000'],
             'rows.*.source' => ['nullable', 'string', 'max:255'],
+            'rows.*.linkedin' => ['nullable', 'string', 'max:500'],
+            'rows.*.message' => ['nullable', 'string', 'max:3000'],
             'batch' => ['nullable', 'string', 'max:120'],
         ]);
     }
@@ -173,7 +171,7 @@ class LeadController extends Controller
             $msg .= " {$res['no_contact']} have no email or phone, so they won't be followed up.";
         }
 
-        return redirect()->route('agent.leads.index')->with('status', $msg)->with('import_messages', array_slice($res['messages'], 0, 20));
+        return redirect()->route('agent.prospects.index')->with('status', $msg)->with('import_messages', array_slice($res['messages'], 0, 20));
     }
 
     // ---- per-lead sequence controls ----

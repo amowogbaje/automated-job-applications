@@ -21,7 +21,7 @@
         ['Dashboard', 'agent.dashboard', 'agent.dashboard'],
         ['Discovery', 'agent.discovery.index', 'agent.discovery.*'],
         ['Opportunities', 'agent.opportunities.index', ['agent.opportunities.*', 'agent.outreach.*']],
-        ['Leads', 'agent.leads.index', 'agent.leads.*'],
+        ['Prospects', 'agent.prospects.index', 'agent.prospects.*'],
         ['Customers', 'agent.customers.index', 'agent.customers.*'],
         ['Documents', 'agent.documents.index', 'agent.documents.*'],
         ['Services', 'agent.services.index', 'agent.services.*'],
@@ -48,13 +48,13 @@
         'dots' => 'M5 12h.01M12 12h.01M19 12h.01',
     ];
     $tabs = $isOwner
-        ? [['Home', 'agent.dashboard', 'agent.dashboard', 'home'], ['Leads', 'agent.leads.index', 'agent.leads.*', 'leads'],
+        ? [['Home', 'agent.dashboard', 'agent.dashboard', 'home'], ['Prospects', 'agent.prospects.index', 'agent.prospects.*', 'leads'],
            ['Pipeline', 'agent.opportunities.index', ['agent.opportunities.*', 'agent.outreach.*'], 'brief'], ['Alerts', 'agent.notifications.index', 'agent.notifications.*', 'bell']]
         : [['Jobs', 'jobs.index', 'jobs.index', 'brief'], ['Interests', 'jobs.interests', 'jobs.interests*', 'spark'],
            ['Resume', 'resume.upload', 'resume.*', 'doc'], ['Profile', 'profile.edit', 'profile.*', 'user']];
     $tabOn = fn ($pattern) => request()->routeIs(...(array) $pattern);
     // Pages reached from the tab bar are "roots"; anything deeper gets a Back button.
-    $isRoot = request()->routeIs('agent.dashboard', 'agent.leads.index', 'agent.opportunities.index', 'agent.notifications.index', 'jobs.index', 'jobs.interests', 'resume.upload', 'profile.edit');
+    $isRoot = request()->routeIs('agent.dashboard', 'agent.prospects.index', 'agent.leads.index', 'agent.opportunities.index', 'agent.notifications.index', 'jobs.index', 'jobs.interests', 'resume.upload', 'profile.edit');
     $pageTitle = trim($__env->yieldContent('title', $appName));
 @endphp
 <div class="min-h-screen lg:flex">

@@ -106,7 +106,10 @@ Route::middleware(['auth', 'agent.owner'])->prefix('agent')->name('agent.')->gro
     Route::get('discovery/{run}/status', [AgentDiscoveryController::class, 'status'])->whereNumber('run')->name('discovery.status');
 
     // Leads: uploaded by you (search didn't find them), followed up by email / phone reminders
+    Route::get('prospects', [\App\Http\Controllers\Agent\ProspectController::class, 'index'])->name('prospects.index');
+    Route::post('prospects/{opportunity}', [\App\Http\Controllers\Agent\ProspectController::class, 'update'])->name('prospects.update');
     Route::get('leads', [AgentLeadController::class, 'index'])->name('leads.index');
+    Route::get('leads/settings', [AgentLeadController::class, 'showSettings'])->name('leads.settings.show');
     Route::put('leads/settings', [AgentLeadController::class, 'settings'])->name('leads.settings');
     Route::get('leads/import', [AgentLeadController::class, 'import'])->name('leads.import');
     Route::get('leads/template.csv', [AgentLeadController::class, 'template'])->name('leads.template');

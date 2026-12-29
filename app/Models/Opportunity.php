@@ -29,6 +29,24 @@ class Opportunity extends Model
         'contacted_at' => 'datetime',
     ];
 
+    /** Uploaded prospects: keep the board stage in step when anything else changes the status. */
+    protected static function booted(): void
+    {
+        static::updating(function (self $o) {
+            if ($o->source !== 'uploaded' || ! $o->isDirty('status') || $o->isDirty('stage')) {
+                return;
+            }
+            $stage = ['contacted' => 'contacted', 'not_responding' => 'contacted', 'replied' => 'replied',
+                'won' => 'won', 'lost' => 'lost', 'rejected' => 'lost', 'archived' => 'lost'][$o->status] ?? null;
+            if (! $stage || ($stage === 'replied' && $o->stage === 'meeting')) {
+                return;
+            }
+            $o->stage = $stage;
+            $days = ['contacted' => 4, 'replied' => 2][$stage] ?? null;
+            $o->follow_up_on = $days ? today()->addDays($days) : null;
+        });
+    }
+
     public function company(): BelongsTo
     {
         return $this->belongsTo(Company::class);
