@@ -46,6 +46,9 @@
         },
     }
 </script>
+{{-- Our helpers (studio, draftCard, ...) must load BEFORE Alpine starts, or x-data="studio(...)" is undefined and the tabs stay empty. --}}
+<script defer src="{{ asset('js/live.js') }}?v=3"></script>
+<script defer src="{{ asset('js/agent.js') }}?v=3"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <style type="text/tailwindcss">
@@ -59,8 +62,6 @@
         .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
     }
 </style>
-<script defer src="{{ asset('js/live.js') }}?v=2"></script>
-<script defer src="{{ asset('js/agent.js') }}?v=2"></script>
 <style>
     [x-cloak] { display: none !important; }
     .bg-grid {
