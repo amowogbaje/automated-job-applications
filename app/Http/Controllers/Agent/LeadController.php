@@ -107,11 +107,22 @@ class LeadController extends Controller
             $rows = array_slice($rows, 0, $max);
         }
 
-        return view('agent.leads.preview', [
+        // Redirect to a normal page, so refresh, back or a reopened tab can't break it
+        $request->session()->put('lead_preview', [
             'rows' => $rows, 'note' => $note, 'fields' => LeadCsv::FIELDS,
             'problems' => array_map(fn ($r) => LeadImporter::problems($r), $rows),
             'batch' => 'Upload '.now()->format('j M Y H:i'),
         ]);
+
+        return redirect()->route('agent.leads.preview.show');
+    }
+
+    public function showPreview(Request $request)
+    {
+        $data = $request->session()->get('lead_preview');
+
+        return $data ? view('agent.leads.preview', $data)
+            : redirect()->route('agent.leads.import')->withErrors(['raw' => 'That preview has expired. Upload the file again.']);
     }
 
     public function store(Request $request, LeadImporter $importer): RedirectResponse
